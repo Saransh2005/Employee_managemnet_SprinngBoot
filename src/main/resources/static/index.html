@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo">EMS</div>
+          <div>
+            <div class="brand-title">Workforce</div>
+            <div class="brand-sub">Management System</div>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="employees">
+          <span class="nav-icon">👥</span><span>Employees</span>
+        </button>
+        <button class="nav-item" data-view="departments">
+          <span class="nav-icon">🏢</span><span>Departments</span>
+        </button>
+        <button class="nav-item" data-view="attendance">
+          <span class="nav-icon">🕒</span><span>Attendance</span>
+        </button>
+        <button class="nav-item" data-view="leaves">
+          <span class="nav-icon">🏖️</span><span>Leaves</span>
+          <span class="nav-badge hidden" id="pendingLeaveBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="salaries">
+          <span class="nav-icon">💰</span><span>Payroll</span>
+        </button>
+        <button class="nav-item" data-view="users">
+          <span class="nav-icon">🔐</span><span>Users &amp; Roles</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon">📈</span><span>Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="apiStatusPill">
+          <span class="status-dot"></span>
+          <span id="apiStatusText">Connecting...</span>
+        </div>
+        <div class="owner-note">Saransh Singh &bull; Localhost</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Real-time organization overview</p>
+          </div>
+        </div>
+        <div class="topbar-actions" id="topbarActions"></div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- Dynamic view rendered by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal</h2>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
